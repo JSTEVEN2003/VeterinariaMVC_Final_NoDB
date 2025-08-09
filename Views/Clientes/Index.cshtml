@@ -1,0 +1,9 @@
+@model IEnumerable<VeterinariaMVC.Models.Cliente>
+<h2>Clientes</h2>
+<p><a href="/Clientes/Create">Crear nuevo</a></p>
+<table>
+    <thead><tr><th>Id</th><th>Nombre</th><th>Telefono</th><th>Correo</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @foreach(var item in Model) { <tr><td>@item.ClienteId</td><td>@item.Nombre</td><td>@item.Telefono</td><td>@item.Correo</td><td><a href="/Clientes/Edit/@item.ClienteId">Editar</a> | <a href="/Clientes/Delete/@item.ClienteId">Eliminar</a></td></tr> }
+    </tbody>
+</table>

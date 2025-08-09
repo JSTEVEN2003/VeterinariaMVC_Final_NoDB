@@ -1,0 +1,10 @@
+@model VeterinariaMVC.Models.Mascota
+<h2>Editar Mascota</h2>
+<form method="post">
+<label>Nombre</label><br /><input name="Nombre" value="@Model.Nombre" /><br/>
+<label>Especie</label><br /><input name="Especie" value="@Model.Especie" /><br/>
+<label>Raza</label><br /><input name="Raza" value="@Model.Raza" /><br/>
+<label>Edad</label><br /><input name="Edad" value="@Model.Edad" /><br/>
+<label>ClienteId</label><br /><input name="ClienteId" value="@Model.ClienteId" /><br/><br/>
+<button type="submit">Guardar</button>
+</form>

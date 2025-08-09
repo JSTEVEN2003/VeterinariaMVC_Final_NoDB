@@ -1,0 +1,15 @@
+@model VeterinariaMVC.Models.Mascota
+<h2>Crear Mascota</h2>
+<form method="post">
+<label>Nombre</label><br /><input name="Nombre" /><br/>
+<label>Especie</label><br /><input name="Especie" /><br/>
+<label>Raza</label><br /><input name="Raza" /><br/>
+<label>Edad</label><br /><input name="Edad" /><br/>
+<label>Cliente</label><br/>
+<select name="ClienteId">
+@foreach(var c in ViewBag.Clientes) {
+    <option value="@c.ClienteId">@c.Nombre</option>
+}
+</select><br/><br/>
+<button type="submit">Guardar</button>
+</form>

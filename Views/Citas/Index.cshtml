@@ -1,0 +1,18 @@
+@model IEnumerable<VeterinariaMVC.Models.Cita>
+<h2>Citas</h2>
+<p><a href="/Citas/Create">Crear nueva</a> | <a href="/Citas/Calendario">Ver calendario</a></p>
+<table>
+    <thead><tr><th>Fecha</th><th>Hora</th><th>Mascota</th><th>Doctor</th><th>Motivo</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @foreach(var c in Model) {
+        <tr>
+            <td>@c.Fecha.ToShortDateString()</td>
+            <td>@c.Hora</td>
+            <td>@c.Mascota?.Nombre</td>
+            <td>@c.Doctor?.Nombre</td>
+            <td>@c.Motivo</td>
+            <td><a href="/Citas/Edit/@c.CitaId">Editar</a> | <a href="/Citas/Delete/@c.CitaId">Eliminar</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

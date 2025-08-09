@@ -1,0 +1,20 @@
+@model VeterinariaMVC.Models.Cita
+<h2>Crear Cita</h2>
+<form method="post">
+<label>Fecha</label><br /><input type="date" name="Fecha" value="@Model.Fecha.ToString("yyyy-MM-dd")" /><br/>
+<label>Hora</label><br /><input type="time" name="Hora" value="@Model.Hora.ToString()" /><br/>
+<label>Motivo</label><br /><input name="Motivo" /><br/>
+<label>Mascota</label><br/>
+<select name="MascotaId">
+@foreach(var m in ViewBag.Mascotas) {
+    <option value="@m.MascotaId">@m.Nombre</option>
+}
+</select><br/>
+<label>Doctor</label><br/>
+<select name="DoctorId">
+@foreach(var d in ViewBag.Doctores) {
+    <option value="@d.DoctorId">@d.Nombre</option>
+}
+</select><br/><br/>
+<button type="submit">Guardar</button>
+</form>
